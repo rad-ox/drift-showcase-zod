@@ -12,8 +12,8 @@ permissions:
 
 env:
   DRIFT_REPO: rad-ox/drift
-  DRIFT_VERSION: '0.11.0'
-  DRIFT_TAG: 'v0.11.0'
+  DRIFT_VERSION: '0.13.4'
+  DRIFT_TAG: 'v0.13.4'
 
 jobs:
   native-tests:
@@ -31,7 +31,7 @@ jobs:
       - name: Install Zod dependencies
         run: nub install --frozen-lockfile
 
-      - name: Install DRIFT Free v0.11.0 (SHA256 verified)
+      - name: Install DRIFT Free v0.13.4 (SHA256 verified)
         run: |
           mkdir -p "$RUNNER_TEMP/drift-pkg"
           cd "$RUNNER_TEMP/drift-pkg"
@@ -51,7 +51,7 @@ jobs:
             packages/zod/src/v4/classic/tests/object.drift.test.ts
 
   drift-gate:
-    name: DRIFT v0.11.0 Gate + Independent MIT Verifier
+    name: DRIFT v0.13.4 Gate + Independent MIT Verifier
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
@@ -65,7 +65,7 @@ jobs:
       - name: Install Zod dependencies
         run: nub install --frozen-lockfile
 
-      - name: Install DRIFT Free v0.11.0 (SHA256 verified)
+      - name: Install DRIFT Free v0.13.4 (SHA256 verified)
         run: |
           mkdir -p "$RUNNER_TEMP/drift-pkg"
           cd "$RUNNER_TEMP/drift-pkg"
